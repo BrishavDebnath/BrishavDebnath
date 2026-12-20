@@ -37,9 +37,10 @@
     min-height: 100vh;
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 60% 45% at 85% 8%, rgba(124, 92, 255, .14), transparent 70%),
-      radial-gradient(ellipse 55% 40% at 8% 92%, rgba(45, 212, 191, .10), transparent 70%),
-      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(56, 120, 220, .06), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 88% 6%, rgba(139, 92, 246, .22), transparent 70%),
+      radial-gradient(ellipse 35% 28% at 70% 22%, rgba(236, 72, 153, .08), transparent 70%),
+      radial-gradient(ellipse 50% 38% at 6% 94%, rgba(45, 212, 191, .16), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 30% 55%, rgba(59, 130, 246, .08), transparent 70%),
       linear-gradient(160deg, #0A1630 0%, #0B1D38 45%, #0D2F38 100%);
     background-attachment: fixed;
     color: var(--ink);
@@ -47,16 +48,9 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  /* starfield: three layers of tiny dots at different spacings */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
-    background-image:
-      radial-gradient(1px 1px at 12px 18px, rgba(255,255,255,.75), transparent 1.5px),
-      radial-gradient(1px 1px at 140px 90px, rgba(255,255,255,.55), transparent 1.5px),
-      radial-gradient(1.5px 1.5px at 260px 210px, rgba(190,210,255,.6), transparent 2px),
-      radial-gradient(1px 1px at 330px 40px, rgba(255,255,255,.45), transparent 1.5px);
-    background-size: 380px 280px, 290px 330px, 470px 410px, 230px 260px;
-  }
+  /* Cosmic sky: the canvas draws stars, a Milky Way band and shooting stars;
+     the CSS layer under it adds nebula glow. */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 16px; top: 16px; background: var(--surface); padding: 8px 12px; z-index: 10; }
@@ -177,6 +171,7 @@
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -370,5 +365,95 @@
 <footer>
   <div class="wrap">© 2026 Brishav Debnath · Hosted on GitHub Pages</div>
 </footer>
+<script>
+/* Starry sky. Static when the visitor prefers reduced motion. */
+(function () {
+  const c = document.getElementById("sky");
+  if (!c || !c.getContext) return;
+  const ctx = c.getContext("2d");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tints = ["255,255,255", "255,255,255", "255,255,255", "200,220,255", "255,236,210", "190,255,240"];
+  let w, h, dpr, stars = [], band = [], shooter = null, nextShot = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(w * h / 2200);
+    stars = Array.from({ length: n }, () => {
+      const big = Math.random() < 0.06;
+      return { x: Math.random() * w, y: Math.random() * h,
+               r: big ? rand(1.1, 1.9) : rand(0.25, 0.9),
+               a: big ? rand(0.7, 1) : rand(0.25, 0.75),
+               tw: rand(0.4, 1.6), ph: rand(0, 6.3), glow: big,
+               col: tints[Math.floor(Math.random() * tints.length)] };
+    });
+    // Milky Way: dense faint dust along a diagonal from bottom-left to top-right
+    band = Array.from({ length: Math.round(n * 1.4) }, () => {
+      const t = Math.random(), off = (Math.random() + Math.random() + Math.random() - 1.5) * 0.16 * Math.max(w, h);
+      const x0 = -0.1 * w + t * 1.2 * w, y0 = 1.05 * h - t * 1.1 * h;
+      return { x: x0 + off * 0.55, y: y0 + off * 0.85, r: rand(0.2, 0.6), a: rand(0.08, 0.35) };
+    });
+  }
+
+  function drawBand() {
+    // soft glow across the band's width, fading to nothing at both edges
+    const half = 0.16 * Math.max(w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2); ctx.rotate(-Math.atan2(1.1 * h, 1.2 * w));
+    const g = ctx.createLinearGradient(0, -half, 0, half);
+    g.addColorStop(0, "rgba(140,160,255,0)");
+    g.addColorStop(0.5, "rgba(160,175,255,0.06)");
+    g.addColorStop(1, "rgba(140,160,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(-1.5 * Math.max(w, h), -half, 3 * Math.max(w, h), 2 * half);
+    ctx.restore();
+    for (const d of band) {
+      ctx.fillStyle = "rgba(220,228,255," + d.a + ")";
+      ctx.fillRect(d.x, d.y, d.r, d.r);
+    }
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    drawBand();
+    for (const s of stars) {
+      const a = still ? s.a : s.a * (0.65 + 0.35 * Math.sin(t / 1000 * s.tw + s.ph));
+      if (s.glow) {
+        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+        g.addColorStop(0, "rgba(" + s.col + "," + a * 0.45 + ")");
+        g.addColorStop(1, "rgba(" + s.col + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = "rgba(" + s.col + "," + a + ")";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    if (!still) {
+      if (!shooter && t > nextShot) {
+        shooter = { x: rand(0.1, 0.9) * w, y: rand(0, 0.35) * h, vx: rand(-9, -6), vy: rand(3, 4.5), life: 0 };
+      }
+      if (shooter) {
+        const s = shooter, len = 14;
+        const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * len, s.y - s.vy * len);
+        const fade = 1 - s.life / 70;
+        g.addColorStop(0, "rgba(255,255,255," + 0.9 * fade + ")");
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * len, s.y - s.vy * len); ctx.stroke();
+        s.x += s.vx; s.y += s.vy; s.life++;
+        if (s.life > 70) { shooter = null; nextShot = t + rand(5000, 11000); }
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+
+  build();
+  window.addEventListener("resize", () => { build(); if (still) frame(0); });
+  nextShot = performance.now() + 2500;
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
