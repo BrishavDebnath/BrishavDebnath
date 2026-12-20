@@ -11,29 +11,21 @@
 </p>
 
 <p align="center">
-  <a href="https://brishavdebnath.github.io/BrishavDebnath/"><img src="https://img.shields.io/badge/Portfolio-brishavdebnath.github.io-F2A93B?style=flat-square&logo=googlechrome&logoColor=white&labelColor=111418" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/brishav-debnath-b06148222"><img src="https://img.shields.io/badge/LinkedIn-brishav--debnath-F2A93B?style=flat-square&labelColor=111418" alt="LinkedIn" /></a>
-  <a href="mailto:brishavdevnath@gmail.com"><img src="https://img.shields.io/badge/Email-brishavdevnath%40gmail.com-F2A93B?style=flat-square&logo=gmail&logoColor=white&labelColor=111418" alt="Email" /></a>
-  <a href="docs/Brishav_Debnath_Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-F2A93B?style=flat-square&labelColor=111418" alt="Resume" /></a>
+  <a href="https://brishavdebnath.github.io/BrishavDebnath/"><img src="https://img.shields.io/badge/Portfolio-brishavdebnath.github.io-3DDC97?style=flat-square&logo=googlechrome&logoColor=white&labelColor=0A1730" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/brishav-debnath-b06148222"><img src="https://img.shields.io/badge/LinkedIn-brishav--debnath-3DDC97?style=flat-square&labelColor=0A1730" alt="LinkedIn" /></a>
+  <a href="mailto:brishavdevnath@gmail.com"><img src="https://img.shields.io/badge/Email-brishavdevnath%40gmail.com-3DDC97?style=flat-square&logo=gmail&logoColor=white&labelColor=0A1730" alt="Email" /></a>
+  <a href="docs/Brishav_Debnath_Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-3DDC97?style=flat-square&labelColor=0A1730" alt="Resume" /></a>
 </p>
 
----
+<br>
 
-### About
+<img src="assets/h-about.svg" width="100%" alt="About" />
 
 Final-year **B.Tech CSE (Hons.) in Big Data** student at **UPES Dehradun** (CGPA 9.30/10, ≈3.72/4.0 GPA, graduating 2027).
 My domain is **Big Data** and currently I am leaning more towards working on Data Science and Engineering for Machine Learning based applications.
 Alongside coursework I have completed two **research internships**: AI for urban heat-island mitigation at **MNIT Jaipur** and fuzzy/statistical modelling of soil quality at **Tezpur University**.
 
-```yaml
-currently:   Final year, B.Tech CSE (Big Data) @ UPES
-building:    Research Agent: a literature-review workspace for Obsidian (major project)
-open_to:     Data / ML engineering roles, 2027 batch
-```
-
----
-
-### Selected projects
+<img src="assets/h-projects.svg" width="100%" alt="Selected projects" />
 
 <table>
 <tr>
@@ -92,26 +84,22 @@ AI mood-tracking desktop app. A Java Swing front end calls a fine-tuned sentimen
 </tr>
 </table>
 
----
-
-### Research experience
+<img src="assets/h-research.svg" width="100%" alt="Research experience" />
 
 | Where | What |
 |---|---|
 | **MNIT Jaipur**, Dept. of Management Studies<br><sub>Research Intern · May–Jul 2026</sub> | Reviewed 90+ peer-reviewed papers on AI for urban heat-island mitigation (remote sensing, PINNs, fuzzy control, deep RL). Built a six-capability gap matrix, designed a four-layer closed-loop architecture (GAN → PINN thermal model → 150-rule fuzzy safety layer → multi-agent Soft Actor-Critic), and wrote a 3-year DST proposal under the 2026 BRICS call. |
 | **Tezpur University**, Dept. of Environmental Sciences<br><sub>Research Intern · Jun–Jul 2025</sub> | Used PCA to pick 5 low-correlation soil indicators from 23 features and built a 125-rule fuzzy inference model for soil-quality classes. Validated it with an RBF-SVM over 500 runs (accuracy 82.5% → 88.0%). Implemented Stochastic Frontier Analysis on 720 observations (mean technical efficiency 93.5%). |
 
----
-
-### Toolbox
+<img src="assets/h-toolbox.svg" width="100%" alt="Toolbox" />
 
 | | |
 |---|---|
-| **Languages** | ![Python](https://img.shields.io/badge/Python-111418?style=flat-square&logo=python&logoColor=F2A93B) ![Java](https://img.shields.io/badge/Java-111418?style=flat-square&logo=openjdk&logoColor=F2A93B) ![SQL](https://img.shields.io/badge/SQL-111418?style=flat-square&logo=sqlite&logoColor=F2A93B) ![C](https://img.shields.io/badge/C-111418?style=flat-square&logo=c&logoColor=F2A93B) |
-| **ML & NLP** | ![PyTorch](https://img.shields.io/badge/PyTorch-111418?style=flat-square&logo=pytorch&logoColor=F2A93B) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face%20Transformers-111418?style=flat-square&logo=huggingface&logoColor=F2A93B) ![BioBERT](https://img.shields.io/badge/BioBERT-111418?style=flat-square) ![DistilBERT](https://img.shields.io/badge/DistilBERT-111418?style=flat-square) |
-| **Big Data** | ![Kafka](https://img.shields.io/badge/Apache%20Kafka-111418?style=flat-square&logo=apachekafka&logoColor=F2A93B) ![Spark](https://img.shields.io/badge/Spark%20Structured%20Streaming-111418?style=flat-square&logo=apachespark&logoColor=F2A93B) |
-| **Data & Serving** | ![MongoDB](https://img.shields.io/badge/MongoDB-111418?style=flat-square&logo=mongodb&logoColor=F2A93B) ![SQLite](https://img.shields.io/badge/SQLite-111418?style=flat-square&logo=sqlite&logoColor=F2A93B) ![FastAPI](https://img.shields.io/badge/FastAPI-111418?style=flat-square&logo=fastapi&logoColor=F2A93B) ![Streamlit](https://img.shields.io/badge/Streamlit-111418?style=flat-square&logo=streamlit&logoColor=F2A93B) |
-| **Tools** | ![Git](https://img.shields.io/badge/Git-111418?style=flat-square&logo=git&logoColor=F2A93B) ![GitHub](https://img.shields.io/badge/GitHub-111418?style=flat-square&logo=github&logoColor=F2A93B) ![Docker](https://img.shields.io/badge/Docker-111418?style=flat-square&logo=docker&logoColor=F2A93B) |
+| **Languages** | ![Python](https://img.shields.io/badge/Python-0A1730?style=flat-square&logo=python&logoColor=3DDC97) ![Java](https://img.shields.io/badge/Java-0A1730?style=flat-square&logo=openjdk&logoColor=3DDC97) ![SQL](https://img.shields.io/badge/SQL-0A1730?style=flat-square&logo=sqlite&logoColor=3DDC97) ![C](https://img.shields.io/badge/C-0A1730?style=flat-square&logo=c&logoColor=3DDC97) |
+| **ML & NLP** | ![PyTorch](https://img.shields.io/badge/PyTorch-0A1730?style=flat-square&logo=pytorch&logoColor=3DDC97) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face%20Transformers-0A1730?style=flat-square&logo=huggingface&logoColor=3DDC97) ![BioBERT](https://img.shields.io/badge/BioBERT-0A1730?style=flat-square) ![DistilBERT](https://img.shields.io/badge/DistilBERT-0A1730?style=flat-square) |
+| **Big Data** | ![Kafka](https://img.shields.io/badge/Apache%20Kafka-0A1730?style=flat-square&logo=apachekafka&logoColor=3DDC97) ![Spark](https://img.shields.io/badge/Spark%20Structured%20Streaming-0A1730?style=flat-square&logo=apachespark&logoColor=3DDC97) |
+| **Data & Serving** | ![MongoDB](https://img.shields.io/badge/MongoDB-0A1730?style=flat-square&logo=mongodb&logoColor=3DDC97) ![SQLite](https://img.shields.io/badge/SQLite-0A1730?style=flat-square&logo=sqlite&logoColor=3DDC97) ![FastAPI](https://img.shields.io/badge/FastAPI-0A1730?style=flat-square&logo=fastapi&logoColor=3DDC97) ![Streamlit](https://img.shields.io/badge/Streamlit-0A1730?style=flat-square&logo=streamlit&logoColor=3DDC97) |
+| **Tools** | ![Git](https://img.shields.io/badge/Git-0A1730?style=flat-square&logo=git&logoColor=3DDC97) ![GitHub](https://img.shields.io/badge/GitHub-0A1730?style=flat-square&logo=github&logoColor=3DDC97) ![Docker](https://img.shields.io/badge/Docker-0A1730?style=flat-square&logo=docker&logoColor=3DDC97) |
 | **Core CS** | OOP · Data Structures & Algorithms · DBMS |
 
 ---
@@ -129,5 +117,7 @@ AI mood-tracking desktop app. A Java Swing front end calls a fine-tuned sentimen
 | [Mid-Semester-Assignment](https://github.com/BrishavDebnath/Mid-Semester-Assignment) | Mid-semester project submission |
 
 </details>
+
+<img src="assets/footer.svg" width="100%" alt="" />
 
 <p align="center"><sub>Open to data engineering and ML roles for the 2027 batch · <a href="mailto:brishavdevnath@gmail.com">brishavdevnath@gmail.com</a></sub></p>
