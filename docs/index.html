@@ -202,7 +202,7 @@
       <div class="facts">
         <div><b>9.30</b><span>CGPA · UPES (≈3.72/4.0 GPA)</span></div>
         <div><b>2</b><span>research internships</span></div>
-        <div><b>96.97%</b><span>held-out accuracy, claim verifier</span></div>
+        <div><b>72.1</b><span>macro-F1 on 1,019 unseen real claims</span></div>
         <div><b>90+</b><span>papers reviewed at MNIT</span></div>
       </div>
     </div>
@@ -212,21 +212,21 @@
       <div class="grid">
 
         <article class="card">
-          <div class="kicker">Feb – Apr 2026 · NLP / RAG</div>
-          <h3>Cancer Claim Verifier</h3>
-          <p>Retrieval-augmented misinformation detection. Classifies a health claim as supported, contradicted, or insufficient evidence, and refuses to guess when no relevant source is found.</p>
+          <div class="kicker">Feb – Dec 2026 · NLP / RAG</div>
+          <h3>Health Claim Verifier</h3>
+          <p>Retrieval-augmented health-claim verification. Finds evidence from MedlinePlus, NCI and WHO, labels the claim supported, contradicted, or insufficient evidence, and says so when no relevant source is found.</p>
           <div class="metrics">
-            <span class="metric">96.97% acc</span>
-            <span class="metric">0.967 macro-F1</span>
-            <span class="metric">94.11% ± 1.31% (30-fold)</span>
+            <span class="metric">72.1 ± 0.7 macro-F1</span>
+            <span class="metric">77.6% acc</span>
+            <span class="metric">ECE 0.122 → 0.058</span>
           </div>
           <ul>
-            <li>BioBERT trained on 2,258 claim–evidence pairs</li>
-            <li>Removed 64 test claims that duplicated training data before evaluation</li>
-            <li>Hybrid retrieval over a 119-block ChromaDB index, LIME explanations, 31 tests</li>
+            <li>BioBERT fine-tuned on 10,399 real fact-checked claims (PUBHEALTH + HealthVer); no claim or evidence passage shared with the 1,019-claim test set</li>
+            <li>Hybrid retrieval over 9,015 evidence chunks, temperature-scaled confidence, LIME explanations</li>
+            <li>Audited the first, self-built dataset, found it rewarded keyword shortcuts, and rebuilt on real data</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">ChromaDB</span><span class="tag">LIME</span></div>
-          <span class="soon">Repository coming soon</span>
+          <a class="link" href="https://github.com/BrishavDebnath/health-claim-verifier" target="_blank" rel="noopener">View on GitHub ↗</a>
         </article>
 
         <article class="card">
@@ -261,6 +261,7 @@
             <li>Local LLM router with Ollama</li>
           </ul>
           <div class="tags"><span class="tag">TypeScript</span><span class="tag">MCP</span><span class="tag">Obsidian</span><span class="tag">Ollama</span></div>
+          <a class="link" href="https://brishavdebnath.github.io/research-agent-download/" target="_blank" rel="noopener">Download for Windows ↗</a>
         </article>
 
         <article class="card">

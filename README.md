@@ -39,13 +39,13 @@ open_to:     Data / ML engineering roles, 2027 batch
 <tr>
 <td width="50%" valign="top">
 
-#### 🩺 Cancer Claim Verifier <sub>· repo coming soon</sub>
-Retrieval-augmented misinformation detection. Labels a health claim **supported**, **contradicted** or **insufficient evidence**, and says so when no relevant source exists.
+#### 🩺 [Health Claim Verifier](https://github.com/BrishavDebnath/health-claim-verifier)
+Retrieval-augmented health-claim verification. Finds evidence from MedlinePlus, NCI and WHO, labels a claim **supported**, **contradicted** or **insufficient evidence**, and says so when no relevant source exists.
 
-- BioBERT on 2,258 claim–evidence pairs
-- **96.97%** accuracy · **0.967** macro-F1 on 198 held-out claims
-- **94.11% ± 1.31%** over 30-fold CV
-- Hybrid retrieval over ChromaDB · LIME explanations · 31 tests
+- BioBERT fine-tuned on 10,399 real fact-checked claims (PUBHEALTH + HealthVer)
+- **72.1 ± 0.7** macro-F1 · **77.6%** accuracy on 1,019 unseen real claims (3 seeds)
+- Temperature-scaled confidence (ECE 0.122 → 0.058) · hybrid retrieval over ChromaDB · LIME explanations
+- Audited the first, self-built dataset, found keyword shortcuts, rebuilt on real data
 
 `PyTorch` `Hugging Face` `ChromaDB` `LIME`
 
@@ -66,7 +66,7 @@ Finds products that shoppers view together in the same visit, as the clicks stre
 <tr>
 <td width="50%" valign="top">
 
-#### 📚 Research Agent: Literature Review Workspace
+#### 📚 [Research Agent: Literature Review Workspace](https://brishavdebnath.github.io/research-agent-download/) <sub>· [Download for Windows](https://brishavdebnath.github.io/research-agent-download/)</sub>
 Team major project. A literature-review workspace for Obsidian, built as a 5-package TypeScript monorepo. **My role: architecture and design documents.**
 
 - Integrates React canvas, local server, Obsidian vault, OpenAlex and Semantic Scholar
