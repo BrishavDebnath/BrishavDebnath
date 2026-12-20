@@ -67,7 +67,7 @@ Finds products that shoppers view together in the same visit, as the clicks stre
 <td width="50%" valign="top">
 
 #### 📚 [Research Agent: Literature Review Workspace](https://brishavdebnath.github.io/research-agent-download/) <sub>· [Download for Windows](https://brishavdebnath.github.io/research-agent-download/)</sub>
-Team major project. A literature-review workspace for Obsidian, built as a 5-package TypeScript monorepo. **My role: architecture and design documents.**
+Team major project. A literature-review workspace for Obsidian, built as a 5-package TypeScript monorepo.
 
 - Integrates React canvas, local server, Obsidian vault, OpenAlex and Semantic Scholar
 - 53 MCP tools · 94 HTTP endpoints · token auth
