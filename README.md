@@ -39,7 +39,7 @@ open_to:     Data / ML engineering roles, 2027 batch
 <tr>
 <td width="50%" valign="top">
 
-#### 🩺 [Health Claim Verifier](https://github.com/BrishavDebnath/health-claim-verifier)
+#### 🩺 [Health Claim Verifier](https://github.com/BrishavDebnath/health-claim-verifier) <sub>· [Live demo](https://health-claim-verifier.streamlit.app)</sub>
 Retrieval-augmented health-claim verification. Finds evidence from MedlinePlus, NCI and WHO, labels a claim **supported**, **contradicted** or **insufficient evidence**, and says so when no relevant source exists.
 
 - BioBERT fine-tuned on 10,399 real fact-checked claims (PUBHEALTH + HealthVer)

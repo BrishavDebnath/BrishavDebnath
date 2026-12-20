@@ -130,6 +130,7 @@
   }
   .card .link { margin-top: 16px; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; }
   .card .link:hover { text-decoration: underline; }
+  .card .links { display: flex; flex-wrap: wrap; gap: 18px; }
   .soon { margin-top: 16px; font: 500 12px "JetBrains Mono", monospace; color: var(--muted); }
   .role { color: var(--teal); font-weight: 600; }
 
@@ -226,7 +227,10 @@
             <li>Audited the first, self-built dataset, found it rewarded keyword shortcuts, and rebuilt on real data</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">ChromaDB</span><span class="tag">LIME</span></div>
-          <a class="link" href="https://github.com/BrishavDebnath/health-claim-verifier" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <div class="links">
+            <a class="link" href="https://github.com/BrishavDebnath/health-claim-verifier" target="_blank" rel="noopener">View on GitHub ↗</a>
+            <a class="link" href="https://health-claim-verifier.streamlit.app" target="_blank" rel="noopener">Live demo ↗</a>
+          </div>
         </article>
 
         <article class="card">
