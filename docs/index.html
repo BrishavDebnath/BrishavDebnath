@@ -224,7 +224,7 @@
           <ul>
             <li>BioBERT fine-tuned on 10,399 real fact-checked claims (PUBHEALTH + HealthVer); no claim or evidence passage shared with the 1,019-claim test set</li>
             <li>Hybrid retrieval over 9,015 evidence chunks, temperature-scaled confidence, LIME explanations</li>
-            <li>Audited the first, self-built dataset, found it rewarded keyword shortcuts, and rebuilt on real data</li>
+            <li>Checked against a keyword baseline (TF-IDF): BioBERT is 15.3 macro-F1 points higher on the same test set</li>
           </ul>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">ChromaDB</span><span class="tag">LIME</span></div>
           <div class="links">

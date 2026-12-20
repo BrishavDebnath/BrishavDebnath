@@ -45,7 +45,7 @@ Retrieval-augmented health-claim verification. Finds evidence from MedlinePlus, 
 - BioBERT fine-tuned on 10,399 real fact-checked claims (PUBHEALTH + HealthVer)
 - **72.1 ± 0.7** macro-F1 · **77.6%** accuracy on 1,019 unseen real claims (3 seeds)
 - Temperature-scaled confidence (ECE 0.122 → 0.058) · hybrid retrieval over ChromaDB · LIME explanations
-- Audited the first, self-built dataset, found keyword shortcuts, rebuilt on real data
+- Beats a keyword (TF-IDF) baseline by **15.3** macro-F1 on the same test set
 
 `PyTorch` `Hugging Face` `ChromaDB` `LIME`
 
